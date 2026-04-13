@@ -18,6 +18,156 @@ RAW_TABLES = {
 }
 
 
+STATIC_SAMPLE_ROWS: list[dict[str, Any]] = [
+    {
+        "id_student": 100001,
+        "sample_name": "pass_median",
+        "source_hint": "Pass-like",
+        "pass_fail": 1,
+        "gender_encoded": 0,
+        "region_encoded": 5,
+        "highest_education_encoded": 3,
+        "imd_band_encoded": 4,
+        "age_band_encoded": 2,
+        "disability_encoded": 0,
+        "num_of_prev_attempts": 0,
+        "has_prior_attempts": 0,
+        "studied_credits": 60,
+        "assessment_count": 10,
+        "assessment_mean_score": 79.8,
+        "assessment_std_score": 8.2,
+        "assessment_min_score": 62.0,
+        "assessment_max_score": 95.0,
+        "assessment_sum_score": 798.0,
+        "assessment_banked_count": 0,
+        "total_clicks": 1607.0,
+        "mean_clicks_per_day": 3.320248,
+        "max_clicks_per_day": 18.0,
+        "min_clicks_per_day": 0.0,
+        "days_active": 484.0,
+        "weeks_of_engagement": 36.285714,
+    },
+    {
+        "id_student": 100002,
+        "sample_name": "pass_more_active",
+        "source_hint": "Pass-like",
+        "pass_fail": 1,
+        "gender_encoded": 1,
+        "region_encoded": 6,
+        "highest_education_encoded": 4,
+        "imd_band_encoded": 5,
+        "age_band_encoded": 3,
+        "disability_encoded": 0,
+        "num_of_prev_attempts": 0,
+        "has_prior_attempts": 0,
+        "studied_credits": 90,
+        "assessment_count": 12,
+        "assessment_mean_score": 89.545455,
+        "assessment_std_score": 6.7,
+        "assessment_min_score": 75.0,
+        "assessment_max_score": 98.0,
+        "assessment_sum_score": 1074.545455,
+        "assessment_banked_count": 0,
+        "total_clicks": 3465.0,
+        "mean_clicks_per_day": 3.928571,
+        "max_clicks_per_day": 24.0,
+        "min_clicks_per_day": 0.0,
+        "days_active": 882.0,
+        "weeks_of_engagement": 38.714286,
+    },
+    {
+        "id_student": 100003,
+        "sample_name": "pass_less_active",
+        "source_hint": "Pass-like",
+        "pass_fail": 1,
+        "gender_encoded": 0,
+        "region_encoded": 4,
+        "highest_education_encoded": 2,
+        "imd_band_encoded": 3,
+        "age_band_encoded": 2,
+        "disability_encoded": 0,
+        "num_of_prev_attempts": 1,
+        "has_prior_attempts": 1,
+        "studied_credits": 45,
+        "assessment_count": 7,
+        "assessment_mean_score": 68.6,
+        "assessment_std_score": 10.4,
+        "assessment_min_score": 50.0,
+        "assessment_max_score": 82.0,
+        "assessment_sum_score": 480.2,
+        "assessment_banked_count": 0,
+        "total_clicks": 701.1,
+        "mean_clicks_per_day": 2.815663,
+        "max_clicks_per_day": 15.0,
+        "min_clicks_per_day": 0.0,
+        "days_active": 249.0,
+        "weeks_of_engagement": 34.428571,
+    },
+    {
+        "id_student": 100004,
+        "sample_name": "fail_median",
+        "source_hint": "Fail-like",
+        "pass_fail": 0,
+        "gender_encoded": 1,
+        "region_encoded": 2,
+        "highest_education_encoded": 1,
+        "imd_band_encoded": 2,
+        "age_band_encoded": 1,
+        "disability_encoded": 0,
+        "num_of_prev_attempts": 2,
+        "has_prior_attempts": 1,
+        "studied_credits": 30,
+        "assessment_count": 2,
+        "assessment_mean_score": 55.0,
+        "assessment_std_score": 12.0,
+        "assessment_min_score": 43.0,
+        "assessment_max_score": 67.0,
+        "assessment_sum_score": 110.0,
+        "assessment_banked_count": 0,
+        "total_clicks": 269.0,
+        "mean_clicks_per_day": 2.861702,
+        "max_clicks_per_day": 12.0,
+        "min_clicks_per_day": 0.0,
+        "days_active": 94.0,
+        "weeks_of_engagement": 12.285714,
+    },
+    {
+        "id_student": 100005,
+        "sample_name": "fail_more_active",
+        "source_hint": "Fail-like",
+        "pass_fail": 0,
+        "gender_encoded": 0,
+        "region_encoded": 3,
+        "highest_education_encoded": 1,
+        "imd_band_encoded": 1,
+        "age_band_encoded": 1,
+        "disability_encoded": 0,
+        "num_of_prev_attempts": 1,
+        "has_prior_attempts": 1,
+        "studied_credits": 45,
+        "assessment_count": 5,
+        "assessment_mean_score": 75.454545,
+        "assessment_std_score": 9.1,
+        "assessment_min_score": 60.0,
+        "assessment_max_score": 90.0,
+        "assessment_sum_score": 377.272727,
+        "assessment_banked_count": 0,
+        "total_clicks": 907.775,
+        "mean_clicks_per_day": 3.301,
+        "max_clicks_per_day": 16.0,
+        "min_clicks_per_day": 0.0,
+        "days_active": 275.0,
+        "weeks_of_engagement": 28.571429,
+    },
+]
+
+
+def _static_feature_frame() -> pd.DataFrame:
+    frame = pd.DataFrame(STATIC_SAMPLE_ROWS)
+    frame["model_source"] = "static_notebook_samples"
+    return frame
+
+
 @lru_cache(maxsize=1)
 def load_raw_tables() -> dict[str, pd.DataFrame]:
     missing = [name for name, filename in RAW_TABLES.items() if not (DATA_DIR / filename).exists()]
@@ -34,7 +184,11 @@ def load_raw_tables() -> dict[str, pd.DataFrame]:
 
 @lru_cache(maxsize=1)
 def build_feature_frame() -> pd.DataFrame:
-    tables = load_raw_tables()
+    try:
+        tables = load_raw_tables()
+    except FileNotFoundError:
+        return _static_feature_frame()
+
     info = tables["student_info"].copy()
     assess = tables["student_assessment"].copy()
     vle = tables["student_vle"].copy()
@@ -158,6 +312,7 @@ def row_to_feature_vector(row: pd.Series, feature_order: list[str] | None = None
 
 def build_metadata_payload() -> dict[str, Any]:
     context = get_model_context()
+    data_source_mode = "static_notebook_samples" if not all((DATA_DIR / filename).exists() for filename in RAW_TABLES.values()) else "dataset"
     return {
         "model_name": context.model_name,
         "threshold": context.threshold,
@@ -167,5 +322,6 @@ def build_metadata_payload() -> dict[str, Any]:
             "model": str(MODEL_PATH),
             "project_dir": str(PROJECT_DIR),
             "data_dir": str(DATA_DIR),
+            "sample_source": data_source_mode,
         },
     }
