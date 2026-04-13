@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: student-pass-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PASS_MODEL_PROJECT_DIR
+        value: ../project
+      - key: PASS_MODEL_PATH
+        value: ../project/stacking_student_pass_model.joblib
+      - key: PASS_MODEL_DATA_DIR
+        value: ../project/data
+      - key: PASS_MODEL_CORS_ORIGINS
+        value: https://student-pass-web.onrender.com
+      - key: PASS_MODEL_SCENARIO_POINTS
+        value: "100"
+
+  - type: web
+    name: student-pass-web
+    runtime: node
+    plan: free
+    rootDir: .
+    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm build
+    startCommand: corepack enable && pnpm start -- --hostname 0.0.0.0 --port $PORT
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: NEXT_PUBLIC_PASS_MODEL_API_BASE_URL
+        value: https://student-pass-api.onrender.com
