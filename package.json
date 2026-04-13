@@ -6,7 +6,7 @@
     "build": "next build",
     "dev": "next dev",
     "lint": "eslint .",
-    "start": "next start",
+    "start": "node scripts/render-start.mjs",
     "test": "vitest run"
   },
   "dependencies": {
